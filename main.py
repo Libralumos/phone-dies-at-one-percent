@@ -1,15 +1,10 @@
-import os
+from pathlib import Path
 
-# The entry line is assembled from parts so the pieces stay easy to edit
-# independently; the joined output is unchanged.
-PART_A = "My phone died at 1% while I was typing 'almost there' —"
-PART_B = "the irony finished sending itself."
-LINE = PART_A + " " + PART_B
+# The line is built from two halves so each half stays easy to tweak.
+FIRST = "My phone died at 1% while I was typing 'almost there' —"
+LAST = "the irony finished sending itself."
+LINE = " ".join((FIRST, LAST))
 
-def main():
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w") as f:
-        f.write(LINE + "\n")
-
-if __name__ == "__main__":
-    main()
+out = Path("/output")
+out.mkdir(parents=True, exist_ok=True)
+(out / "entry.txt").write_text(LINE + "\n")
